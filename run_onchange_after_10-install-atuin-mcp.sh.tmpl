@@ -7,10 +7,8 @@ set -euo pipefail
 # mise hash: {{ include "mise-global/config.toml" | sha256sum }}
 export PATH="${HOME}/.local/share/mise/shims:${HOME}/.local/bin:/opt/homebrew/bin:/usr/local/bin:${PATH}"
 
-# Upstream installers merge only the atuin MCP entry into user configuration.
+# `atuin setup --only` merges only the atuin MCP entry into user configuration.
 # OpenCode is declared in its chezmoi-managed config instead.
 # Do not enable capture, log in, sync, or import historical sessions here.
-for agent in claude codex pi omp; do
-  atuin mcp install "${agent}"
-done
+atuin setup --only --mcp --agents claude-code,codex,pi,omp
 {{- end -}}
