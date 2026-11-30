@@ -30,6 +30,9 @@ mise-global/
 .zsh/_nub
 .zsh/_fallow
 
+{{- if ne .chezmoi.os "darwin" }}
+.config/mole
+{{- end }}
 {{- if or (ne .chezmoi.os "darwin") (not $hasGUI) }}
 .hammerspoon
 .config/ghostty
