@@ -186,6 +186,10 @@ fpath=(
 
 [[ -e ~/.antidote ]] || git clone https://github.com/mattmc3/antidote.git ~/.antidote
 
+# antidote clones into ~/Library/Caches/antidote by default on macOS, which
+# cleaners such as Mole (`mo clean`) wipe. Keep the clones out of Caches.
+export ANTIDOTE_HOME=$HOME/.local/share/antidote
+
 . "$HOME/.antidote/antidote.zsh"
 
 # Load plugins before compinit: zsh-completions only adds to fpath, and the
@@ -200,8 +204,9 @@ fpath=(
 zstyle ':antidote:bundle:*' defer-options '-dmp'
 # Source the static bundle directly: `antidote load` does the same staleness
 # check but costs ~25 ms more per shell. Rebundle when the list or this file
-# (which holds the zstyles above) changed.
-if [[ ! -s ~/.zsh_plugins.zsh || ~/.zsh_plugins.txt -nt ~/.zsh_plugins.zsh || ~/.zshrc -nt ~/.zsh_plugins.zsh ]]; then
+# (which holds the zstyles above) changed, or when the clones are gone, so
+# `antidote bundle` clones them again.
+if [[ ! -s ~/.zsh_plugins.zsh || ~/.zsh_plugins.txt -nt ~/.zsh_plugins.zsh || ~/.zshrc -nt ~/.zsh_plugins.zsh || ! -d $ANTIDOTE_HOME ]]; then
     antidote bundle <~/.zsh_plugins.txt >|~/.zsh_plugins.zsh
 fi
 source ~/.zsh_plugins.zsh

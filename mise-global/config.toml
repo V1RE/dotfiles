@@ -27,27 +27,26 @@ lazy_bins = ["gws"]
 
 [tools."aqua:atuinsh/atuin"]
 version = "latest"
-postinstall = { run = "atuin gen-completions --shell zsh > {{ env.HOME }}/.zsh/_atuin", when = "always" }
+postinstall = { run = "atuin gen-completions --shell zsh > {{ env.HOME }}/.zsh/_atuin" }
 
 [tools."aqua:pnpm/pnpm"]
 version = "latest"
 postinstall.run = "pnpm completion zsh > {{ env.HOME }}/.zsh/_pnpm"
-postinstall.when = "always"
 
 [tools."github:nubjs/nub"]
 version = "latest"
 depends = ["usage"]
-postinstall = { run = "usage generate completion zsh nub --file {{ env.HOME }}/.zsh/completions/nub.usage.kdl > {{ env.HOME }}/.zsh/_nub", when = "always" }
+postinstall = { run = "usage generate completion zsh nub --file {{ env.HOME }}/.zsh/completions/nub.usage.kdl > {{ env.HOME }}/.zsh/_nub" }
 
 [tools."npm:calldiff"]
 version = "latest"
 lazy = true
 lazy_bins = ["calldiff"]
-postinstall = { run = "calldiff completions zsh > {{ env.HOME }}/.zsh/_calldiff", when = "always" }
+postinstall = { run = "calldiff completions zsh > {{ env.HOME }}/.zsh/_calldiff" }
 
 [tools."npm:cf"]
 version = "latest"
-postinstall = { run = "cf complete zsh > {{ env.HOME }}/.zsh/_cf", when = "always" }
+postinstall = { run = "cf complete zsh > {{ env.HOME }}/.zsh/_cf" }
 
 [tools."npm:eas-cli"]
 version = "latest"
@@ -55,38 +54,38 @@ lazy = true
 lazy_bins = ["eas"]
 # Only refresh the completion cache; .zshrc adds its functions dir to fpath.
 # `eas autocomplete:script` would emit a setup that runs a second compinit.
-postinstall = { run = "eas autocomplete zsh --refresh-cache", when = "always" }
+postinstall = { run = "eas autocomplete zsh --refresh-cache" }
 
 [tools."npm:fallow"]
 version = "latest"
 depends = ["usage"]
-postinstall = { run = "usage generate completion zsh fallow --file {{ env.HOME }}/.zsh/completions/fallow.usage.kdl > {{ env.HOME }}/.zsh/_fallow", when = "always" }
+postinstall = { run = "usage generate completion zsh fallow --file {{ env.HOME }}/.zsh/completions/fallow.usage.kdl > {{ env.HOME }}/.zsh/_fallow" }
 
 [tools."npm:wrangler"]
 version = "latest"
 lazy = true
 lazy_bins = ["wrangler", "wrangler2"]
-postinstall = { run = "wrangler complete zsh > {{ env.HOME }}/.zsh/_wrangler", when = "always" }
+postinstall = { run = "wrangler complete zsh > {{ env.HOME }}/.zsh/_wrangler" }
 
 [tools."npm:zele"]
 version = "latest"
-postinstall = { run = "zele completions script --shell zsh > {{ env.HOME }}/.zsh/_zele", when = "always" }
+postinstall = { run = "zele completions script --shell zsh > {{ env.HOME }}/.zsh/_zele" }
 
 [tools.codex]
 version = "latest"
-postinstall = { run = "codex completion zsh > {{ env.HOME }}/.zsh/_codex", when = "always" }
+postinstall = { run = "codex completion zsh > {{ env.HOME }}/.zsh/_codex" }
 
 [tools.graphite]
 version = "latest"
-postinstall = { run = "gt completion > {{ env.HOME }}/.zsh/_gt", when = "always" }
+postinstall = { run = "gt completion > {{ env.HOME }}/.zsh/_gt" }
 
 [tools.hcloud]
 version = "latest"
-postinstall = { run = "hcloud completion zsh > {{ env.HOME }}/.zsh/_hcloud", when = "always" }
+postinstall = { run = "hcloud completion zsh > {{ env.HOME }}/.zsh/_hcloud" }
 
 [tools.hunk]
 version = "latest"
-postinstall = { run = "hunk completion zsh > {{ env.HOME }}/.zsh/_hunk", when = "always" }
+postinstall = { run = "hunk completion zsh > {{ env.HOME }}/.zsh/_hunk" }
 
 [tools.java]
 version = "latest"
@@ -95,57 +94,57 @@ lazy = true
 [tools.mr-boxington]
 version = "latest"
 workflow = "release.yml@refs/heads/main"
-postinstall = { run = "mbx completion zsh > {{ env.HOME }}/.zsh/_mbx", when = "always" }
+postinstall = { run = "mbx completion zsh > {{ env.HOME }}/.zsh/_mbx" }
 
 [tools.pitchfork]
 version = "latest"
-postinstall = { run = "pitchfork completion zsh > {{ env.HOME }}/.zsh/_pitchfork", when = "always" }
+postinstall = { run = "pitchfork completion zsh > {{ env.HOME }}/.zsh/_pitchfork" }
 workflow = "release.yml@refs/heads/main"
 
 [tools.rust]
 version = "latest"
 mr_boxington = true
-postinstall = { run = "rustup completions zsh > {{ env.HOME }}/.zsh/_rustup && rustup completions zsh cargo > {{ env.HOME }}/.zsh/_cargo", when = "always" }
+postinstall = { run = "rustup completions zsh > {{ env.HOME }}/.zsh/_rustup && rustup completions zsh cargo > {{ env.HOME }}/.zsh/_cargo" }
 
 [tools.television]
 version = "latest"
-postinstall = { run = "tv completions zsh > {{ env.HOME }}/.zsh/_tv", when = "always" }
+postinstall = { run = "tv completions zsh > {{ env.HOME }}/.zsh/_tv" }
 
 [tools.usage]
 version = "latest"
-postinstall = { run = "usage --completions zsh > {{ env.HOME }}/.zsh/_usage", when = "always" }
+postinstall = { run = "usage --completions zsh > {{ env.HOME }}/.zsh/_usage" }
 
 [tools.uv]
 version = "latest"
-postinstall = { run = "uv generate-shell-completion zsh > {{ env.HOME }}/.zsh/_uv && uvx --generate-shell-completion zsh > {{ env.HOME }}/.zsh/_uvx", when = "always" }
+postinstall = { run = "uv generate-shell-completion zsh > {{ env.HOME }}/.zsh/_uv && uvx --generate-shell-completion zsh > {{ env.HOME }}/.zsh/_uvx" }
 
 [tools.watchexec]
 version = "latest"
-postinstall = { run = "watchexec --completions zsh > {{ env.HOME }}/.zsh/_watchexec", when = "always" }
+postinstall = { run = "watchexec --completions zsh > {{ env.HOME }}/.zsh/_watchexec" }
 
 [tools.opencode]
 allow_builds = ["@opencode/cli"]
-postinstall = { run = "opencode --completions zsh > {{ env.HOME }}/.zsh/_opencode", when = "always" }
+postinstall = { run = "opencode --completions zsh > {{ env.HOME }}/.zsh/_opencode" }
 version = "latest"
 
 [tools.amp]
 allow_builds = ["@ampcode/cli"]
-postinstall = { run = "amp completions zsh > {{ env.HOME }}/.zsh/_amp", when = "always" }
+postinstall = { run = "amp completions zsh > {{ env.HOME }}/.zsh/_amp" }
 prerelease = "true"
 version = "latest"
 
 [tools.aube]
-postinstall = { run = "aube completion zsh > {{ env.HOME }}/.zsh/_aube", when = "always" }
+postinstall = { run = "aube completion zsh > {{ env.HOME }}/.zsh/_aube" }
 version = "latest"
 workflow = ["release-plz.yml@refs/heads/main", "release.yml@refs/heads/main"]
 
 [tools.oh-my-pi]
-postinstall = { run = "omp completions zsh > {{ env.HOME }}/.zsh/_omp", when = "always" }
+postinstall = { run = "omp completions zsh > {{ env.HOME }}/.zsh/_omp" }
 rename_exe = "omp"
 version = "latest"
 
 [tools.herdr]
-postinstall = { run = "herdr completion zsh > {{ env.HOME }}/.zsh/_herdr", when = "always" }
+postinstall = { run = "herdr completion zsh > {{ env.HOME }}/.zsh/_herdr" }
 version = "latest"
 
 [settings]
