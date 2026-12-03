@@ -84,7 +84,8 @@
     "session-preview-tabs": true,
     "subagent_depth": true,
     "new-designs": true,
-    "client-mcp": true
+    "client-mcp": true,
+    "session-find": true
   },
   "plugins": ["./herdr-opencode"],
   "highlights": true
