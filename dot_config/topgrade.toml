@@ -8,7 +8,6 @@ only = [
   "deno",
   "github_cli_extensions",
   "go",
-  "pnpm",
   "rustup",
   "system",
   "vim",
@@ -27,8 +26,8 @@ only = [
 # Run specific steps - same options as the command line flag
 #only = ["system", "emacs"]
 
-# Do not ask to retry failed steps (default: false)
-no_retry = true
+# Do not ask to retry failed steps (default: true)
+ask_retry = false
 
 # Sudo command to be used
 #sudo_command = "sudo"
