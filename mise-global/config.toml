@@ -120,7 +120,7 @@ postinstall = { run = "uv generate-shell-completion zsh > {{ env.HOME }}/.zsh/_u
 
 [tools.watchexec]
 # v2.9.0 was published without binaries; back to "latest" once it has them.
-version = "2.8.0"
+version = "2.9.1"
 postinstall = { run = "watchexec --completions zsh > {{ env.HOME }}/.zsh/_watchexec" }
 
 [tools.opencode]
