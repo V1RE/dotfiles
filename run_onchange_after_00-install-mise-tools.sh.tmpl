@@ -13,6 +13,11 @@ set -euo pipefail
 # role: {{ if or (and (hasKey . "hasGUI") (get . "hasGUI")) (and (not (hasKey . "hasGUI")) (eq .chezmoi.os "darwin")) }}desktop{{ else }}worker{{ end }}
 
 export PATH="${HOME}/.local/bin:/opt/homebrew/bin:/usr/local/bin:${PATH}"
+{{- if eq .chezmoi.os "darwin" }}
+
+# Homebrew formulae and casks from config.macos.toml; gh below comes from here.
+mise bootstrap packages apply --yes
+{{- end }}
 
 if [ -z "${GITHUB_TOKEN:-}" ] && command -v gh >/dev/null 2>&1; then
   github_token="$(gh auth token 2>/dev/null || true)"

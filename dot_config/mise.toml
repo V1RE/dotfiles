@@ -1,4 +1,0 @@
-#:schema https://mise.jdx.dev/schema/mise.json
-
-[settings.cargo]
-binstall = true

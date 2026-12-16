@@ -1,10 +1,38 @@
 #:schema https://mise.jdx.dev/schema/mise.json
 
+# All Homebrew packages this Mac should have. Tools mise installs itself
+# (atuin, lazygit, node, java, ...) belong in [tools], not here.
+# Cascadia Code (used by Rex) is installed by hand in ~/Library/Fonts.
 [bootstrap.packages]
+"brew:age" = "latest"
+"brew:bat" = "latest"
+"brew:btop" = "latest"
+"brew:chezmoi" = "latest"
+"brew:eza" = "latest"
+"brew:fd" = "latest"
+"brew:figlet" = "latest"
+"brew:fzf" = "latest"
+"brew:gh" = "latest"
+"brew:git" = "latest"
+"brew:git-delta" = "latest"
+"brew:go" = "latest"
+"brew:gping" = "latest"
+"brew:gum" = "latest"
+"brew:jq" = "latest"
+"brew:lf" = "latest"
+"brew:lolcat" = "latest"
+"brew:rbenv" = "latest"
+"brew:starship" = "latest"
+"brew:topgrade" = "latest"
+"brew:zoxide" = "latest"
+
 "brew-cask:1password" = "latest"
-"brew-cask:ghostty@tip" = "latest"
+"brew-cask:1password-cli" = "latest"
+"brew-cask:hammerspoon" = "latest"
+"brew-cask:font-caskaydia-cove-nerd-font" = "latest"
+"brew-cask:font-jetbrains-mono" = "latest"
 "brew-cask:mos" = "latest"
-"brew-cask:whatsapp@beta" = "latest"
+"brew-cask:crmne/tap/zapfast" = "latest"
 
 # "brew:mas" = "latest"
 # "mas:497799835" = "latest"       # Xcode
