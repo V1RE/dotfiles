@@ -3,16 +3,15 @@ on: push
 
 jobs:
   trunk_check:
-    name: Trunk Check Upload
+    name: Trunk Check
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # Trunk retired check uploads, so lint only the files each push changes.
       - name: Trunk Check
         uses: trunk-io/trunk-action@v1
         with:
-          trunk-token: ${{ secrets.TRUNK_TOKEN }}
-          check-mode: all
           arguments: --github-annotate-new-only=false
