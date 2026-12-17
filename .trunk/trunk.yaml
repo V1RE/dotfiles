@@ -5,11 +5,12 @@ lint:
   disabled:
     - checkov@3.0.19
     - trufflehog@3.62.1
+    # Its v0.46.1 release was deleted from GitHub, so installing it 404s.
+    - trivy
   enabled:
     - oxipng@9.0.0
     - renovate@37.8.1
     - stylua@0.18.2
-    - trivy@0.46.1
     - yamllint@1.32.0
     - git-diff-check
     - actionlint@1.6.26
