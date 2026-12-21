@@ -35,7 +35,7 @@ theme = "Catppuccin Macchiato"
 auto-update-channel = "tip"
 keybind = global:cmd+backquote=toggle_quick_terminal
 
-# WezTerm shift-enter behavior.
+# Shift+Enter sends ESC CR.
 keybind = shift+enter=text:\x1b\r
 
 macos-option-as-alt = true

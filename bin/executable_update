@@ -7,10 +7,6 @@ function Neovim() {
 	brew reinstall neovim
 }
 
-function Wezterm() {
-	brew upgrade --cask wezterm-nightly --no-quarantine --greedy-latest
-}
-
 function Volta() {
 	volta install node
 	volta install yarn
@@ -33,7 +29,7 @@ function Cargo() {
 	cargo install-update -a
 }
 
-options=$(gum choose --no-limit Homebrew Neovim Wezterm Volta Yarn Antidote Cargo)
+options=$(gum choose --no-limit Homebrew Neovim Volta Yarn Antidote Cargo)
 echo ""
 
 for option in ${options}; do

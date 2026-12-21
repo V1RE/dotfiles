@@ -85,7 +85,7 @@ local function shell_here()
 end
 
 -- Prefix ----------------------------------------------------------------------
--- cmd+b, then hjkl splits in that direction (WezTerm parity). New panes open in
+-- cmd+b, then hjkl splits in that direction. New panes open in
 -- the focused pane's directory.
 local splits = {
   left = { direction = "horizontal", side = "before" },
@@ -172,7 +172,7 @@ for key, direction in pairs({ h = "left", j = "down", k = "up", l = "right" }) d
   end)
 end
 
--- shift+enter sends ESC CR, like the Ghostty/WezTerm setup.
+-- shift+enter sends ESC CR, like the Ghostty setup.
 rex.bind("shift+enter", function()
   rex.block.call(terminal, "write", { data = "\27\r" })
   return true

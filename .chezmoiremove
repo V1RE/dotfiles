@@ -3,5 +3,7 @@ dots.png
 renovate.json
 .config/mise.toml
 bin/tv
-.config/worktrunk/hooks/graphite-create.sh
-.config/worktrunk/hooks/graphite-step.sh
+.tmux.conf.local
+.config/wezterm
+.config/zellij
+.config/worktrunk

@@ -32,7 +32,6 @@ mise-global/
 {{- if or (ne .chezmoi.os "darwin") (not $hasGUI) }}
 .hammerspoon
 .config/ghostty
-.config/wezterm
 {{- end }}
 {{- if not $installSSHKeys }}
 .ssh/id_rsa

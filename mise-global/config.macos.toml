@@ -1,7 +1,7 @@
 #:schema https://mise.jdx.dev/schema/mise.json
 
 # All Homebrew packages this Mac should have. Tools mise installs itself
-# (atuin, lazygit, node, java, ...) belong in [tools], not here.
+# (atuin, lazygit, node, ...) belong in [tools], not here.
 # Cascadia Code (used by Rex) is installed by hand in ~/Library/Fonts.
 [bootstrap.packages]
 "brew:age" = "latest"
@@ -10,18 +10,14 @@
 "brew:chezmoi" = "latest"
 "brew:eza" = "latest"
 "brew:fd" = "latest"
-"brew:figlet" = "latest"
 "brew:fzf" = "latest"
 "brew:gh" = "latest"
 "brew:git" = "latest"
 "brew:git-delta" = "latest"
-"brew:go" = "latest"
 "brew:gping" = "latest"
 "brew:gum" = "latest"
 "brew:jq" = "latest"
 "brew:lf" = "latest"
-"brew:lolcat" = "latest"
-"brew:rbenv" = "latest"
 "brew:starship" = "latest"
 "brew:topgrade" = "latest"
 "brew:zoxide" = "latest"
@@ -54,7 +50,7 @@ largesize = 65.0
 # launch, so a running app picks them up after its next restart.
 # Rex has no font-codepoint-map, so nielsicon (icons only, U+E5FE-U+FC16) must
 # come before any Nerd Font. The primary is plain Cascadia Code, which has no
-# glyphs in that range, as in the WezTerm config.
+# glyphs in that range.
 [bootstrap.settings.macos.defaults."com.superlogical.rex"]
 "Workspace.terminalFontName" = "Cascadia Code"
 "Workspace.terminalFontPointSize" = 14.0

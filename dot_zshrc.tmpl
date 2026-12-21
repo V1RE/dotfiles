@@ -97,7 +97,7 @@ function zsh-compile-if-stale() {
 #
 # The cache key covers, for the *resolved* command path and every -w file: the
 # device and inode, plus mtime and size. Resolution matters because starship,
-# mole, zoxide, wt, pitchfork and vp are all symlinks into versioned
+# mole, zoxide, pitchfork and vp are all symlinks into versioned
 # directories. Device+inode is what actually pins identity: an upgrade repoints
 # the symlink at a different file, which changes the inode even in the case
 # where the new target happens to preserve both mtime and size. The key is
@@ -388,7 +388,6 @@ fi
 zsh-compile-if-stale ~/.zsh_plugins.zsh ~/.zshrc ${ZDOTDIR:-$HOME}/.zcompdump &!
 
 zsh-cache-file mole mole completion zsh && source $REPLY
-zsh-cache-file wt wt config shell init zsh && source $REPLY
 
 # GitButler. Its installer also appends `export PATH="$HOME/.local/bin:$PATH"`;
 # keep that out: `.zshenv` already has ~/.local/bin, and mise moves it back anyway.

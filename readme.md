@@ -35,7 +35,7 @@ Shared tools live in `mise-global/config.toml`. Platform profiles
 edits the chezmoi source directly. `.zshenv` sets `MISE_PIN=0`: a project with
 `pin = true` would otherwise make `mise up --bump` pin every `latest` here too.
 The default role is `desktop` when chezmoi's `hasGUI` is true, otherwise `worker`.
-Workers keep additional development tools lazy; Java, EAS and Wrangler
+Workers keep additional development tools lazy; EAS and Wrangler
 are lazy on both roles. Installed lazy tools are not uninstalled.
 
 Override the role per machine in `~/.config/mise/miserc.local.toml`:
@@ -50,9 +50,8 @@ installs, its generated tool entries can still override platform defaults.
 
 ## Atuin Threads and output capture
 
-mise installs Atuin **18.24.2** (Threads requires 18.24+) on macOS and Linux,
-including upgrades from older versions. Keep this pin current when updating
-Atuin; a machine-local mise override can still select an older binary.
+mise installs the latest Atuin on macOS and Linux (Threads requires 18.24+).
+A machine-local mise override can still select an older binary.
 
 The daemon captures Claude Code, Codex, Pi and OpenCode sessions without
 extra agent hooks. All four are already installed by these dotfiles. Amp is

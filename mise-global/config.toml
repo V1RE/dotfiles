@@ -4,7 +4,6 @@
 vite-plus = "https://github.com/markmals/mise-vite-plus"
 
 [tools]
-"cargo:worktrunk" = "latest"
 "npm:@fsouza/prettierd" = "latest"
 "npm:neovim" = "latest"
 "npm:opensrc" = "latest"
@@ -69,17 +68,9 @@ postinstall = { run = "zele completions script --shell zsh > {{ env.HOME }}/.zsh
 version = "latest"
 postinstall = { run = "codex completion zsh > {{ env.HOME }}/.zsh/_codex" }
 
-[tools.hcloud]
-version = "latest"
-postinstall = { run = "hcloud completion zsh > {{ env.HOME }}/.zsh/_hcloud" }
-
 [tools.hunk]
 version = "latest"
 postinstall = { run = "hunk completion zsh > {{ env.HOME }}/.zsh/_hunk" }
-
-[tools.java]
-version = "latest"
-lazy = true
 
 [tools.mr-boxington]
 version = "latest"
@@ -105,8 +96,7 @@ version = "latest"
 postinstall = { run = "uv generate-shell-completion zsh > {{ env.HOME }}/.zsh/_uv && uvx --generate-shell-completion zsh > {{ env.HOME }}/.zsh/_uvx" }
 
 [tools.watchexec]
-# v2.9.0 was published without binaries; back to "latest" once it has them.
-version = "2.9.1"
+version = "latest"
 postinstall = { run = "watchexec --completions zsh > {{ env.HOME }}/.zsh/_watchexec" }
 
 [tools.opencode]

@@ -7,7 +7,6 @@ only = [
   "chezmoi",
   "deno",
   "github_cli_extensions",
-  "go",
   "rustup",
   "system",
   "vim",
