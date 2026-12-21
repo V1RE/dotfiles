@@ -281,9 +281,6 @@ export REDO_ALIAS_PATH="$HOME/.config/redo/aliases"
 export HISTSIZE=1000000000
 export SAVEHIST=$HISTSIZE
 
-export FFF_FRECENCY_DB="$HOME/.omp/agent/fff/frecency"
-export FFF_HISTORY_DB="$HOME/.omp/agent/fff/history"
-
 if [ -S "$HOME/.1password/agent.sock" ]; then
   export SSH_AUTH_SOCK="$HOME/.1password/agent.sock"
 fi
@@ -313,9 +310,8 @@ eval "$(mise activate zsh)"
 if [[ "${TERM:-}" != "dumb" ]]; then
     zsh-cache-file -w ${STARSHIP_CONFIG:-$HOME/.config/starship.toml} \
         starship starship init zsh && source $REPLY
-    if [[ "${TERM_PROGRAM:-}" == (ghostty|rex) || "${HERDR_ENV:-}" == "1" ]]; then
+    if [[ "${TERM_PROGRAM:-}" == (ghostty|rex) ]]; then
         # Reserve the last cell so that ZLE can redraw a prompt that uses Starship fill.
-        # Herdr clears TERM_PROGRAM, so detect its panes independently of the host.
         PROMPT="${PROMPT/\$COLUMNS/\$(( COLUMNS - 1 ))}"
     fi
 fi
@@ -385,21 +381,6 @@ fi
 ###-end-pnpm-completion-###
 
 # source <(argc --argc-completions zsh $argc_scripts)
-
-#compdef gt
-###-begin-gt-completions-###
-if command -v gt >/dev/null 2>&1 && type compdef &>/dev/null; then
-  _gt_yargs_completions()
-  {
-    local reply
-    local si=$IFS
-    IFS=$'\n' reply=($(COMP_CWORD="$((CURRENT-1))" COMP_LINE="$BUFFER" COMP_POINT="$CURSOR" gt --get-yargs-completions "${words[@]}"))
-    IFS=$si
-    _describe 'values' reply
-  }
-  compdef _gt_yargs_completions gt
-fi
-###-end-gt-completions-###
 
 # bun completions
 [[ -s "$HOME/.bun/_bun" ]] && source "$HOME/.bun/_bun"

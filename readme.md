@@ -35,7 +35,7 @@ Shared tools live in `mise-global/config.toml`. Platform profiles
 edits the chezmoi source directly. `.zshenv` sets `MISE_PIN=0`: a project with
 `pin = true` would otherwise make `mise up --bump` pin every `latest` here too.
 The default role is `desktop` when chezmoi's `hasGUI` is true, otherwise `worker`.
-Workers keep additional development tools lazy; Java, EAS, Wrangler and calldiff
+Workers keep additional development tools lazy; Java, EAS and Wrangler
 are lazy on both roles. Installed lazy tools are not uninstalled.
 
 Override the role per machine in `~/.config/mise/miserc.local.toml`:
@@ -54,8 +54,8 @@ mise installs Atuin **18.24.2** (Threads requires 18.24+) on macOS and Linux,
 including upgrades from older versions. Keep this pin current when updating
 Atuin; a machine-local mise override can still select an older binary.
 
-The daemon captures Claude Code, Codex, Pi, Omp and OpenCode sessions without
-extra agent hooks. All five are already installed by these dotfiles. Amp is
+The daemon captures Claude Code, Codex, Pi and OpenCode sessions without
+extra agent hooks. All four are already installed by these dotfiles. Amp is
 not supported by Threads and is not connected here.
 
 Both capture features are **off by default**, including on existing machines
@@ -96,20 +96,20 @@ changes to these features are overwritten by apply; use the chezmoi data values.
 ### MCP
 
 After mise installation, the upstream `atuin mcp install` commands merge the
-`atuin` entry into Claude Code, Codex, Pi and Omp's local user configuration,
+`atuin` entry into Claude Code, Codex and Pi's local user configuration,
 preserving other entries. OpenCode's entry lives directly under `mcp.atuin` in
 its managed config. OpenCode 2.2 normalizes this supported legacy shape to
 `mcp.servers.atuin` internally; its other existing servers need no migration.
 Reapplying is safe; unrelated credentials and agent settings are not replaced.
-To reinstall these four registrations after
+To reinstall these three registrations after
 local config changes, run `atuin mcp install <agent>` individually
-(`claude`, `codex`, `pi`, `omp`).
+(`claude`, `codex`, `pi`).
 
 The stdio server is read-only and runs locally, but gives the connected agent
 access to existing **shell history**, and any captured output and threads.
 The agent's model/provider may receive retrieved content. MCP registration does
 not itself enable thread or shell-output capture. Check with `claude mcp list`,
-`codex mcp list`, `pi mcp list`, `opencode mcp list`, or `/mcp` in Omp.
+`codex mcp list`, `pi mcp list`, or `opencode mcp list`.
 OpenCode 2.2 initializes MCP plugins asynchronously: a first status check just
 after starting a private server can be empty; check again on the same server.
 OpenCode inherits `atuin` from the mise-enabled shell's PATH; for a GUI launcher

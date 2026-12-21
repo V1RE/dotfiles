@@ -1,8 +1,6 @@
--- Rex keybindings, mirroring the Ghostty + Herdr setup.
+-- Rex keybindings.
 -- Docs: https://www.superlogical.com/rex/docs/customize/config
 -- Apply with `rex config reload`; validate with `rex config check`.
---
--- Rex terms: session = Herdr workspace, tab = Herdr tab, pane = Herdr pane.
 -- Appearance (theme, font, opacity, option-as-alt) lives in the Rex app settings,
 -- not in this file.
 
@@ -137,7 +135,7 @@ rex.bind("resize/escape", "client.mode.exit")
 rex.bind("resize/enter", "client.mode.exit")
 
 -- Tabs ------------------------------------------------------------------------
--- New tabs open in the focused pane's directory (Herdr new_cwd = "follow").
+-- New tabs open in the focused pane's directory.
 rex.action({
   name = "tab_new_here",
   title = "New Tab in Current Directory",
@@ -152,7 +150,7 @@ rex.bind("cmd+w", "client.tab.close")
 rex.bind("cmd+h", "client.tab.previous")
 rex.bind("cmd+l", "client.tab.next")
 
--- Sessions (Herdr workspaces) -------------------------------------------------
+-- Sessions --------------------------------------------------------------------
 rex.bind("cmd+j", "session.next")
 rex.bind("cmd+k", "session.previous")
 rex.bind("cmd+m", "session.switch")
@@ -163,7 +161,7 @@ rex.bind("cmd+shift+p", "client.palette.toggle")
 
 -- Pane navigation -------------------------------------------------------------
 -- ctrl+hjkl moves between panes, unless Vim/Neovim runs in the focused pane, in
--- which case the key goes to Vim (same as vim-herdr-navigation).
+-- which case the key goes to Vim.
 for key, direction in pairs({ h = "left", j = "down", k = "up", l = "right" }) do
   rex.bind("ctrl+" .. key, function()
     if runs_vim() then

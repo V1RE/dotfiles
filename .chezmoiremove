@@ -2,3 +2,6 @@ readme.md
 dots.png
 renovate.json
 .config/mise.toml
+bin/tv
+.config/worktrunk/hooks/graphite-create.sh
+.config/worktrunk/hooks/graphite-step.sh

@@ -87,6 +87,5 @@
     "client-mcp": true,
     "session-find": true
   },
-  "plugins": ["./herdr-opencode"],
   "highlights": true
 }
